@@ -54,3 +54,23 @@ fn Compute: level_name,<map>,<data> -> <map>,<data>'
 2. Compute ?0
 3. Compute ?1
 
+
+
+
+
+              0.0      0.1      0.2
+
+
+              1.0      1.1      1.2
+
+
+              2.0      2.1      2.2
+
+
+
+
+
+
+
+
+
