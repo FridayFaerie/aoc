@@ -1,0 +1,55 @@
+left,right,top,bottom: 2,3,5,7
+left to right,top,bottom: 6,10,14
+right to top,bottom: 15,21
+top to bottom: 35
+array: [6 10 14 15 21 35]
+
+        ##.##
+        ##..#
+        ..#..
+        #...#
+        ##.##
+
+
+Room ".":
+[1 1 1 1 1 1]
+
+Room "#":
+[0 0 0 0 0 0]
+
+Room "0T":
+
+##.##
+##..#
+..#..
+#...#
+##.##
+
+Room "RT":
+
+92tt9
+2929t
+TTt2T
+ttt29
+99t9t
+
+
+Find "8T"
+
+
+<map>
+  "0T":
+  "RT":
+
+<data>
+  ".": [1 1 1 1 1 1]
+  "#": [0 0 0 0 0 0]
+
+fn FindDistances: map,<data> -> data
+fn Compute: level,name,<map>,<data> -> <map>,<data>'
+
+Parse: inputs -> <map>, <data>
+
+1. Parse
+2. Compute *0
+3. Compute *1
