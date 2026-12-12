@@ -38,20 +38,21 @@ FindBaseCosts ← (
       )
       ⍣(⧻⊢|∞)
     )
+    +₁
     [
-      [1 1 0 0]
-      [1 0 1 0]
-      [1 0 0 1]
-      [0 1 1 0]
-      [0 1 0 1]
-      [0 0 1 1]
+      [[2 4.5][4.5 2]]
+      [[2 4.5][2 ¯0.5]]
+      [[2 4.5][¯0.5 2]]
+      [[4.5 2][2 ¯0.5]]
+      [[4.5 2][¯0.5 2]]
+      [[2 ¯0.5][¯0.5 2]]
     ]
     ˜□₂ ˜(˜≡□₂∩⌞▽⊸≠∞)
   )
 )
 
 FindCost ← (|4.3
-  # "nT", [3 0 2 0], known_costs, known_maps
+  # [[3 0] [2 0]], "nT", known_costs, known_maps
   ⍣(|4.3 get⋅⊙◌
     ⍤ "TODO: fetch cost for this exact connection" 0
   | |4.3 ∘
@@ -60,9 +61,16 @@ FindCost ← (|4.3
     )
     ⊃(°□get⋅⋅⊙⋅∘
     | ⊙⊙⋅∘
-      ⊃(↙₂|↘₂)
     )
-    ⊃(⋅⊙∘|∘)
+    ˜°⊟
+    path(
+      |5.2 ?⊙◌
+      # Convert current coordinates to next level's coords
+      # Obtain all next level's possible paths
+      # Convert back to local coords
+      [1] [[25.5 12]]
+    | ≍
+    )
     ◌&sc?
   )
 
@@ -71,6 +79,6 @@ FindCost ← (|4.3
 
 Parse
 FindBaseCosts
-FindCost [3 0 2 0] "1T"
+FindCost [[¯0.5 12] [25.5 12]] "1T"
 
 ◌&sc?
