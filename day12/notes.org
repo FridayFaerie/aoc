@@ -1,7 +1,9 @@
-left,right,top,bottom: 2,3,5,7
-left to right,top,bottom: 6,10,14
-right to top,bottom: 15,21
-top to bottom: 35
+2,3,5,7
+
+6,10,14
+15,21
+35
+
 array: [6 10 14 15 21 35]
 
         ##.##
