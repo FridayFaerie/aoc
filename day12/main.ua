@@ -49,7 +49,10 @@ FindBaseCosts ← (
     ]
     ˜(□˜≡□₂∩⌞▽⊸≠∞)
   )
-  ˜map
+  ˜⟜map
+  ≡⊣
+  ⊙0
+  ⊓($Rooms|$Levels|$KnownCosts|$KnownMaps)
 )
 
 ToLocalCoords ← (|3.3
@@ -64,11 +67,6 @@ ToLocalCoords ← (|3.3
   ⊂
   ⊙˜∘
   ⊓($LocalCoords|$GlobalChunk|$RelativeCoords)
-)
-
-FindPossiblePaths ← (
-  ⊓($MapName|$KnownCosts|$KnownMaps)
-  ⊓($PathList|$KnownCosts)
 )
 
 FindPaths ← (|2.2
@@ -89,45 +87,125 @@ FindPaths ← (|2.2
 FindCost ← (|4
   # [[3 0] [2 0]], "nT", known_costs, known_maps
   ⊓($StartEnd|$MapName|$KnownCosts|$KnownMaps)
-  ⍣(|4 get⋅⊙◌
-  
-    ◌&sc &p"TODO: fetch cost for this exact connection"?
-  | |4 ⊙(
-      -₁⋕⊸⊢
-      ⊙⍜⊢(@R◌)
-    )
-    ⊃(°□get⋅⋅⊙⋅∘
-    | ⊙⊙⋅⊙∘
-    )
-    ˜°⊟
-    ⊂/+⊸<0
-    path(
-      |6.2 ⊙◌
-      # Convert current coordinates to next level's coords
-      ⊃ToLocalCoords⋅⊙∘
-      ⊃⊙⊙⋅⊙⊙⊙∘⋅⋅∘
-      ⍣(|7.2 ⊙⊡
-        ⍩(
-          ⊙(˜(⊂°⋕))
-          # Find all costs
-          ⊙(⊙◌°□get)
-          FindPaths
-          # Convert back to global coords
-          ⊙≡⌟(⬚⌞0+)
-        )
-      | |0.2 [] °△ 0_3
-      )
-    | ≍↘₁
-    )
-    ◌
+  ⊙(
+    -₁⋕⊸⊢
+    ⊙⍜⊢(@R◌)
   )
+  ⊃(°□get⋅⋅⊙⋅∘
+  | ⊙⊙⋅⊙∘
+  )
+  ˜°⊟
+  ⊂/+⊸<0
+  path(
+    |6.2 ⊙◌
+    # Convert current coordinates to next level's coords
+    ⊃ToLocalCoords⋅⊙∘
+    ⊃⊙⊙⋅⊙⊙⊙∘⋅⋅∘
+    ⍣(|7.2 ⊙⊡
+      ⍩(
+        ⊙(˜(⊂°⋕))
+        # Find all costs
+        ⊙(⊙◌°□get)
+        FindPaths
+        # Convert back to global coords
+        ⊙≡⌟(⬚⌞0+)
+      )
+    | |0.2 [] °△ 0_3
+    )
+  | ≍↘₁
+  )
+  ◌
   -₁
 )
 
 Parse
 FindBaseCosts
-FindCost [[12 ¯0.5] [12 24.5]] "1T"
-# FindCost [[12 ¯0.5] [12 9.5]] "1T"
-# FindCost [[12 ¯0.5] [14.5 12]] "1T"
+# Rooms, Level, KnownCosts, KnownMaps
+
+⟜∧(|3.2
+  # Room, KnownCosts, KnownMaps
+  ⊂@R
+  ⊃(°□get⊙⋅⋅∘|⋅⊙⊙∘)
+
+  ⊙˜(⊸∘)
+
+  ⟜(-₁⧻)
+
+  ⊃( # find entrances from right col
+    ⊃⋅∘⊙∘
+    ⊙(
+      ≡⊂@0≡⊣
+      ⊙˜≡(
+        °□
+        >₀⊸⧻
+        ⨬(□¤0_0
+        | ⊢⍉
+          ≡(≡⊸⊣°□)
+          □◴⊡⊚>⊃⋅⋅∘⊙∘)
+      )
+      ⊓($RightCol|$RightIns)
+      ≡⌟get
+      ≡◇°¤
+    )
+    + ×⌞⊂0⟜⇡+₁
+  | # find entrances from left col
+    ⊃⋅∘⊙∘
+    ⊙(
+      ≡⊂@0≡⊢
+      ⊙˜≡(
+        °□ ⊙◌
+        >₀⊸⧻
+        ⨬(□¤0_0
+        | ⊢⍉
+          ≡(≡⊸⊣°□)
+          □◴⊡⊚<₀)
+      )
+      ⊓($LeftCol|$LeftIns)
+      ≡⌟get
+      ≡◇°¤
+    )
+    + ×⌞⊂0⟜⇡+₁
+  | # find entrances from bottom row
+    ⊃⋅∘⊙∘
+    ⊙(
+      ≡⊂@0⊣
+      ⊙˜≡(
+        °□
+        >₀⊸⧻
+        ⨬(□¤0_0
+        | ⊢⍉
+          ≡(≡⊸⊢°□)
+          □◴⊡⊚>⊃⋅⋅∘⊙∘)
+      )
+      ⊓($BottomRow|$BottomIns)
+      ≡⌟get
+      ≡◇°¤
+    )
+    + ×⌞⊂0⟜⇡+₁
+  | # find entrances from top row
+    ⊃⋅∘⊙∘
+    ⊙(
+      ≡⊂@0⊢
+      ⊙˜≡(
+        °□ ⊙◌
+        >₀⊸⧻
+        ⨬(□¤0_0
+        | ⊢⍉
+          ≡(≡⊸⊢°□)
+          □◴⊡⊚<₀)
+      )
+      ⊓($TopRow|$TopIns)
+      ≡⌟get
+      ≡◇°¤
+    )
+    + ×⌞⊂0⟜⇡+₁
+  )
+  ⊂₄
+
+  ◌&sc?
+  ◌
+)
+
+# Rooms, Level, KnownCosts, KnownMaps
 
 ◌&sc?
