@@ -1,7 +1,6 @@
 # Experimental!
 
-# &fras"input1"
-&fras"input"
+&fras"input1"
 
 Parse ← (
   ≡◇°/$"_\n\n_"°/$"_\n\n\n_"
@@ -40,19 +39,19 @@ FindBaseCosts ← (
       ⍣(⧻⊢|∞)
     )
     [
-      [[2 4.5][4.5 2]]
-      [[2 4.5][2 ¯0.5]]
-      [[2 4.5][¯0.5 2]]
-      [[4.5 2][2 ¯0.5]]
-      [[4.5 2][¯0.5 2]]
-      [[2 ¯0.5][¯0.5 2]]
+      [[9 18.5][18.5 9]]
+      [[9 18.5][9 ¯0.5]]
+      [[9 18.5][¯0.5 9]]
+      [[18.5 9][9 ¯0.5]]
+      [[18.5 9][¯0.5 9]]
+      [[9 ¯0.5][¯0.5 9]]
     ]
     ˜(□˜≡□₂∩⌞▽⊸≠∞)
   )
   ˜⟜map
   ≡⊣
   ⊙0
-  ⊓($Rooms|$Levels|$KnownCosts|$KnownMaps)
+  ⊓($Rooms|$Level|$KnownCosts|$KnownMaps)
 )
 
 ToLocalCoords ← (|3.3
@@ -122,104 +121,102 @@ SolveRoomsCosts ← ⟜∧(|4.3
   ⊂@R
   ⊃(⊙°□⟜get⊙⋅⋅∘|⋅⊙⊙∘)
 
-  ⊙(
-    ⊙˜(⊸∘)
+  ⊙(|3.3
+    # Map,Level,KnownCosts
+    # -> EntranceList,KnownCosts,Level
+    ⊃(⊙⊙∘|⋅⊙∘)
 
-    ⟜(-₁⧻)
+    # map,level,knowncosts
+    # map -> edges, length
+    ⟜⧻
 
-    ⊃(⋅⋅⋅⋅∘|⊙⊙⊙⊙∘)
-    ⊃(|4 # find entrances from right col
-      ⊃⊙⋅∘⊙⊙∘
+    ⊃( # obtain top edge
+      ⊢⊙˜∘
+      #   edge, level, length, knowncosts
+      #   edge,level -> childlist
+      ⤙˜(≡⊂°⋕)
+      #   level, childlist, length, knowncosts
+      #   childlist,knowncosts -> longlist
+      ⍜(⋅∪∘)(
+        ≡(□◴˜∧(⊂⊙⊂◇°⊟)°△0_2◇≡⊢)get
+      )
+      #   level, length, longlist
+      #   longlist, level, length -> entrances
+      #   entrances
+      ⤙ⁿ+₁
+      ×⇡
+      ≡(
+        □+¤⊂0⊙°□
+      )
+      ˜∧(◇⊂) °△0_2
+      ▽<0⊢⊸⍉
+    | # obtain left edge
+      ≡⊢⊙˜∘
+      #   edge, level, length, knowncosts
+      #   edge,level -> childlist
+      ⤙˜(≡⊂°⋕)
+      #   level, childlist, length, knowncosts
+      #   childlist,knowncosts -> longlist
+      ⍜(⋅∪∘)(
+        ≡(□◴˜∧(⊂⊙⊂◇°⊟)°△0_2◇≡⊢)get
+      )
+      #   level, length, longlist
+      #   longlist, level, length -> entrances
+      #   entrances
+      ⤙ⁿ+₁
+      ×⇡
+      ≡(□+¤˜⊂0⊙°□)
+      ˜∧(◇⊂) °△0_2
+      ▽<0⊣⊸⍉
+    | # obtain right edge
+      ≡⊣⊙˜∘
+      #   edge, level, length, knowncosts
+      #   edge,level -> childlist
+      ⤙˜(≡⊂°⋕)
+      #   level, childlist, length, knowncosts
+      #   childlist,knowncosts -> longlist
+      ⍜(⋅∪∘)(
+        ≡(□◴˜∧(⊂⊙⊂◇°⊟)°△0_2◇≡⊢)get
+      )
+      #   level, length, longlist
+      #   longlist, level, length -> entrances
+      #   entrances
+      ⤙ⁿ+₁
+      ×⇡+₁
+      ⊃⊣↘₋₁
       ⊙(
-        ⊙(
-          ˜∘ °⋕
-          ≡˜⊂≡⊣
-          ⊙˜≡(
-            °□
-            >₀⊸⧻
-            ⨬(□¤0_0
-            | ⊢⍉
-              ≡(≡⊸⊣°□)
-              □◴⊡⊚>⊃⋅⋅∘⊙∘)
-          )
-          ⊓($RightCol|$RightIns)
-          ≡⌟get
-          ≡(◇°¤?)
-        )
-        ⟜+₁
-        ⊙(
-          ⊸+ ×⌞˜⊂0⟜⇡
-          ˜▽ ⊙(/↥⍉≠₀)
-        )
+        ⊸⊣
+        ≡(□+⊙°□¤˜⊂)
+        ˜∧(◇⊂) °△0_2
       )
-      +¤⊂0˜-⊸ⁿ+₂⊙+₁
-      ◌&sc?
-      [[7 24.5][12 24.5][22 24.5]]
-    | |4 # find entrances from left col
-      ◌
-      ⊃⋅∘⊙∘
+      ▽> ⊙(⊣⊸⍉) -₁
+    | # obtain bottom edge
+      ⊣⊙˜∘
+      #   edge, level, length, knowncosts
+      #   edge,level -> childlist
+      ⤙˜(≡⊂°⋕)
+      #   level, childlist, length, knowncosts
+      #   childlist,knowncosts -> longlist
+      ⍜(⋅∪∘)(
+        ≡(□◴˜∧(⊂⊙⊂◇°⊟)°△0_2◇≡⊢)get
+      )
+      #   level, length, longlist
+      #   longlist, level, length -> entrances
+      #   entrances
+      ⤙ⁿ+₁
+      ×⇡+₁
+      ⊃⊣↘₋₁
       ⊙(
-        ≡⊂@0≡⊢
-        ⊙˜≡(
-          °□ ⊙◌
-          >₀⊸⧻
-          ⨬(□¤0_0
-          | ⊢⍉
-            ≡(≡⊸⊣°□)
-            □◴⊡⊚<₀)
-        )
-        ⊓($LeftCol|$LeftIns)
-        ≡⌟get
-        ≡◇°¤
+        ⊸⊣
+        ≡(□+⊙°□¤⊂)
+        ˜∧(◇⊂) °△0_2
       )
-      ⊸+ ×⌞˜⊂0⟜⇡+₁
-      ˜▽ ⊙(/↥⍉≠₀)
-    | |4 # find entrances from bottom row
-      ⊙(⊃⋅∘⊙∘
-        ⊙(
-          ≡⊂@0⊣
-          ⊙˜≡(
-            °□
-            >₀⊸⧻
-            ⨬(□¤0_0
-            | ⊢⍉
-              ≡(≡⊸⊢°□)
-              □◴⊡⊚>⊃⋅⋅∘⊙∘)
-          )
-          ⊓($BottomRow|$BottomIns)
-          ≡⌟get
-          ≡◇°¤
-        )
-        ⟜+₁
-        ⊙(⊸+ ×⌞⊂0⟜⇡
-          ˜▽ ⊙(/↥⍉≠₀)
-        )
-      )
-      +¤⊂0˜-⊸ⁿ+₂⊙+₁
-    | |4 # find entrances from top row
-      ◌
-      ⊃⋅∘⊙∘
-      ⊙(
-        ≡⊂@0⊢
-        ⊙˜≡(
-          °□ ⊙◌
-          >₀⊸⧻
-          ⨬(□¤0_0
-          | ⊢⍉
-            ≡(≡⊸⊢°□)
-            □◴⊡⊚<₀)
-        )
-        ⊓($TopRow|$TopIns)
-        ≡⌟get
-        ≡◇°¤
-      )
-      ⊸+ ×⌞⊂0⟜⇡+₁
-      ˜▽ ⊙(/↥⍉≠₀)
+      ▽> ⊙(⊢⊸⍉) -₁
     )
-    $Entrances ⊂₄
+    ⊂₄
   )
 
-  ⊃⋅⋅⋅∘⊙⊙⊙◌
+  ⊃⋅⋅∘⊙⊙◌
   ˜⍜⊢(°⋕+₁◌)
 
   ˜(⧅<2)
@@ -230,7 +227,7 @@ SolveRoomsCosts ← ⟜∧(|4.3
   ∩⌞▽
   □ ˜≡(□₂)
   ˜(⟜insert)
-  -₁ $Levels⋕⊢
+  -₁ $Level⋕⊢
 )
 
 Parse
@@ -239,10 +236,10 @@ FindBaseCosts
 ⍥(
   SolveRoomsCosts
   ⊙+₁
-)2
+)9
 
 ⊙◌◌◌
-°□get"2T"
+°□get"9T"
 ≡°□⊢⊸⍉
 ≡(≡⊣)
 ⊃(/↥/↥|∘|/↧/↧|∘)
@@ -250,5 +247,3 @@ FindBaseCosts
 ▽
 /↧≡°□⊣ ⍉
 -₁
-
-◌&sc?
