@@ -1,24 +1,23 @@
 # Experimental!
 
-$ ..........
-$ .|.F..|...
-$ ..|....-..
-$ ...L.F-..J
-$ L...#...-.
-$ .....-...|
-$ ..7#L..|..
-$ |.........
-$ ..||..-.-.
-$ ..........
+# $ ..........
+# $ .|.F..|...
+# $ ..|....-..
+# $ ...L.F-..J
+# $ L...#...-.
+# $ .....-...|
+# $ ..7#L..|..
+# $ |.........
+# $ ..||..-.-.
+# $ ..........
+# $ 
 
-# $ ...
-# $ ...
-# $ ...
-
-# &fras "input"
+&fras "input"
 
 Parse ← (
-  ˜⊂⟜⊂⍥(@#)⧻⊸⊢≡(˜⊂@#⊂@#°□)°/$"_\n_" # add padding
+  ↘₋₁°/$"_\n_"
+  ≡(˜⊂@#⊂@#°□) # add padding
+  ˜⊂⟜⊂⍥(@#)⧻⊸⊢
   ⋉"#.F-L7|J"
   ⊙°△⟜△
   [ ¯1_¯1_¯1_¯1 # obs
@@ -58,6 +57,11 @@ ConvertToTime ← ≡₁(
   | 0
   )
 )
+CalculateTime ← (
+  ≡(↘₁↘₋₁) ↘₁↘₋₁
+  ⊞+ +₁ ⊙(×₁₀₀₀⇡) ⇡ °⊟₂ ⊸△
+  /+♭ ×
+)
 ConvertToGrid ← ≡₁(
   /+×˜ⁿ3⇡4
   ⍡( # convert back to readable
@@ -73,20 +77,40 @@ ConvertToGrid ← ≡₁(
 )
 
 Compute ← (
+  ≡≡˜⊂
   ⊃(
-  | ↻0_1 ≡₁⊏₂  # cell on the right
-  | ↻1 ≡₁⊏₃    # cell on the bottom
-  | ↻0_¯1 ≡₁⊏₀ # cell on the left
-  | ↻¯1 ≡₁⊏₁   # cell on the top
-  | ∘)
-  ⊃⊙⊙⊙⊙∘⊙∘
-  ⍜⌵↧₁ +≡≡⊂₄
-  ⍜⌵↧₁ ≡₁(⨬(|+¯⊃/+×₈)<₃/+⊸=₀)
-  ⊸⊙(
-    ⊃(↻0_¯1∪×|↻¯1⋅×)∩↥₀
-    ⊙⊸≠₀
+  | ↻0_1 ≡₁⊏0_3  # cell on the right
+  | ↻1 ≡₁⊏0_4    # cell on the bottom
+  | ↻0_¯1 ≡₁⊏0_1 # cell on the left
+  | ↻¯1 ≡₁⊏0_2   # cell on the top
+  | ≡₁°˜⊂)
+  ⊃(
+  | ≡₁(⊂₄¤)
+    ⊃(≡₁⊢|≡₁⊣)
+    ⊙(
+      ⍜⌵↧₁ +
+      ⍜⌵↧₁×₂≡₁(⨬(|+¯⊃/+×₈)<₃/+⊸=₀)
+    )
+    ⊃(˜(×=₀)
+      ⊙≡₀¤
+      ¯ ≡=
+    | ⋅∘)
+    ⍜⌵↧₁+⊙×₂
+  | ⊙⊙⊙⊙⋅∘
+    ∩₄↥₀
+    ∩₄(≡₁/×)
+    ↥↥↥↥
   )
 )
+
 Parse
-Compute
-# ⊸(&p/$"_\n_"ConvertToCool)
+◡(×⊙(/+♭)/+=₀♭) # lmao this heuristic for testing progress won't always work
+⍥(
+  # ⊙⊸(&p/$"_\n_"ConvertToCool)
+  ◌
+  Compute
+  ◡(×⊙(/+♭)/+=₀♭)
+)∞
+⊙◌◌
+ConvertToTime
+CalculateTime
