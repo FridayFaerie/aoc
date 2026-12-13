@@ -115,97 +115,140 @@ FindCost ← (|4
   | ≍↘₁
   )
   ◌
-  -₁
+)
+
+SolveRoomsCosts ← ⟜∧(|4.3
+  # Room, Level, KnownCosts, KnownMaps
+  ⊂@R
+  ⊃(⊙°□⟜get⊙⋅⋅∘|⋅⊙⊙∘)
+
+  ⊙(
+    ⊙˜(⊸∘)
+
+    ⟜(-₁⧻)
+
+    ⊃(⋅⋅⋅⋅∘|⊙⊙⊙⊙∘)
+    ⊃(|4 # find entrances from right col
+      ⊃⊙⋅∘⊙⊙∘
+      ⊙(
+        ⊙(
+          ˜∘ °⋕
+          ≡˜⊂≡⊣
+          ⊙˜≡(
+            °□
+            >₀⊸⧻
+            ⨬(□¤0_0
+            | ⊢⍉
+              ≡(≡⊸⊣°□)
+              □◴⊡⊚>⊃⋅⋅∘⊙∘)
+          )
+          ⊓($RightCol|$RightIns)
+          ≡⌟get
+          ≡(◇°¤?)
+        )
+        ⟜+₁
+        ⊙(
+          ⊸+ ×⌞˜⊂0⟜⇡
+          ˜▽ ⊙(/↥⍉≠₀)
+        )
+      )
+      +¤⊂0˜-⊸ⁿ+₂⊙+₁
+      ◌&sc?
+      [[7 24.5][12 24.5][22 24.5]]
+    | |4 # find entrances from left col
+      ◌
+      ⊃⋅∘⊙∘
+      ⊙(
+        ≡⊂@0≡⊢
+        ⊙˜≡(
+          °□ ⊙◌
+          >₀⊸⧻
+          ⨬(□¤0_0
+          | ⊢⍉
+            ≡(≡⊸⊣°□)
+            □◴⊡⊚<₀)
+        )
+        ⊓($LeftCol|$LeftIns)
+        ≡⌟get
+        ≡◇°¤
+      )
+      ⊸+ ×⌞˜⊂0⟜⇡+₁
+      ˜▽ ⊙(/↥⍉≠₀)
+    | |4 # find entrances from bottom row
+      ⊙(⊃⋅∘⊙∘
+        ⊙(
+          ≡⊂@0⊣
+          ⊙˜≡(
+            °□
+            >₀⊸⧻
+            ⨬(□¤0_0
+            | ⊢⍉
+              ≡(≡⊸⊢°□)
+              □◴⊡⊚>⊃⋅⋅∘⊙∘)
+          )
+          ⊓($BottomRow|$BottomIns)
+          ≡⌟get
+          ≡◇°¤
+        )
+        ⟜+₁
+        ⊙(⊸+ ×⌞⊂0⟜⇡
+          ˜▽ ⊙(/↥⍉≠₀)
+        )
+      )
+      +¤⊂0˜-⊸ⁿ+₂⊙+₁
+    | |4 # find entrances from top row
+      ◌
+      ⊃⋅∘⊙∘
+      ⊙(
+        ≡⊂@0⊢
+        ⊙˜≡(
+          °□ ⊙◌
+          >₀⊸⧻
+          ⨬(□¤0_0
+          | ⊢⍉
+            ≡(≡⊸⊢°□)
+            □◴⊡⊚<₀)
+        )
+        ⊓($TopRow|$TopIns)
+        ≡⌟get
+        ≡◇°¤
+      )
+      ⊸+ ×⌞⊂0⟜⇡+₁
+      ˜▽ ⊙(/↥⍉≠₀)
+    )
+    $Entrances ⊂₄
+  )
+
+  ⊃⋅⋅⋅∘⊙⊙⊙◌
+  ˜⍜⊢(°⋕+₁◌)
+
+  ˜(⧅<2)
+  ◡≡⌟₃(
+    FindCost
+  )
+  ⊸≠∞
+  ∩⌞▽
+  □ ˜≡(□₂)
+  ˜(⟜insert)
+  -₁ $Levels⋕⊢
 )
 
 Parse
 FindBaseCosts
-# Rooms, Level, KnownCosts, KnownMaps
+# FindCost [[12 24.5] [12 ¯0.5]] "1T" ◌◌
+⍥(
+  SolveRoomsCosts
+  ⊙+₁
+)2
 
-⟜∧(|3.2
-  # Room, KnownCosts, KnownMaps
-  ⊂@R
-  ⊃(°□get⊙⋅⋅∘|⋅⊙⊙∘)
-
-  ⊙˜(⊸∘)
-
-  ⟜(-₁⧻)
-
-  ⊃( # find entrances from right col
-    ⊃⋅∘⊙∘
-    ⊙(
-      ≡⊂@0≡⊣
-      ⊙˜≡(
-        °□
-        >₀⊸⧻
-        ⨬(□¤0_0
-        | ⊢⍉
-          ≡(≡⊸⊣°□)
-          □◴⊡⊚>⊃⋅⋅∘⊙∘)
-      )
-      ⊓($RightCol|$RightIns)
-      ≡⌟get
-      ≡◇°¤
-    )
-    + ×⌞⊂0⟜⇡+₁
-  | # find entrances from left col
-    ⊃⋅∘⊙∘
-    ⊙(
-      ≡⊂@0≡⊢
-      ⊙˜≡(
-        °□ ⊙◌
-        >₀⊸⧻
-        ⨬(□¤0_0
-        | ⊢⍉
-          ≡(≡⊸⊣°□)
-          □◴⊡⊚<₀)
-      )
-      ⊓($LeftCol|$LeftIns)
-      ≡⌟get
-      ≡◇°¤
-    )
-    + ×⌞⊂0⟜⇡+₁
-  | # find entrances from bottom row
-    ⊃⋅∘⊙∘
-    ⊙(
-      ≡⊂@0⊣
-      ⊙˜≡(
-        °□
-        >₀⊸⧻
-        ⨬(□¤0_0
-        | ⊢⍉
-          ≡(≡⊸⊢°□)
-          □◴⊡⊚>⊃⋅⋅∘⊙∘)
-      )
-      ⊓($BottomRow|$BottomIns)
-      ≡⌟get
-      ≡◇°¤
-    )
-    + ×⌞⊂0⟜⇡+₁
-  | # find entrances from top row
-    ⊃⋅∘⊙∘
-    ⊙(
-      ≡⊂@0⊢
-      ⊙˜≡(
-        °□ ⊙◌
-        >₀⊸⧻
-        ⨬(□¤0_0
-        | ⊢⍉
-          ≡(≡⊸⊢°□)
-          □◴⊡⊚<₀)
-      )
-      ⊓($TopRow|$TopIns)
-      ≡⌟get
-      ≡◇°¤
-    )
-    + ×⌞⊂0⟜⇡+₁
-  )
-  ⊂₄
-
-  ◌&sc?
-  ◌
-)
-
-# Rooms, Level, KnownCosts, KnownMaps
+⊙◌◌◌
+°□get"2T"
+≡°□⊢⊸⍉
+≡(≡⊣)
+⊃(/↥/↥|∘|/↧/↧|∘)
+=₂+⊙(≡/+=)≡/+=
+▽
+/↧≡°□⊣ ⍉
+-₁
 
 ◌&sc?
