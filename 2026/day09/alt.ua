@@ -104,7 +104,7 @@ Compute ← (
 )
 
 Parse
-◡(×⊙(/+♭)/+=₀♭) # lmao this heuristic for testing progress won't always work
+◡(×⊙(/+♭)/+=₀♭) # lmao this heuristic for checking progress won't always work
 ⍥(
   # ⊙⊸(&p/$"_\n_"ConvertToCool)
   ◌
